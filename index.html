@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Warga RT 03 - Grand Indraprasta</title>
   <style>
-    body, html { 
-      margin: 0; 
-      padding: 0; 
-      height: 100%; 
-      overflow: hidden; 
-      background-color: #070c18; 
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #070c18;
     }
-    iframe { 
-      width: 100%; 
-      height: 100%; 
-      border: none; 
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
     }
     #loading {
       position: fixed;
@@ -29,6 +29,9 @@
       font-family: sans-serif;
       z-index: 9999;
       transition: opacity 0.5s ease;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
     }
     .spinner {
       width: 50px; height: 50px;
@@ -39,34 +42,91 @@
       margin-bottom: 15px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+    #fallback {
+      display: none;
+      margin-top: 24px;
+      max-width: 420px;
+      color: #e2e8f0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    #fallback a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: #22d3ee;
+      color: #070c18;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+    #fallback a:hover {
+      background: #67e8f9;
+    }
+    #fallback p {
+      margin: 8px 0;
+    }
+    #openDirect {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 10000;
+      padding: 8px 12px;
+      background: rgba(7, 12, 24, 0.85);
+      color: #22d3ee;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: 8px;
+      font-family: sans-serif;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    #openDirect:hover {
+      background: rgba(34, 211, 238, 0.15);
+    }
   </style>
 </head>
 <body>
   <div id="loading">
     <div class="spinner"></div>
     <div>Memuat Dashboard...</div>
+    <div id="fallback">
+      <p>Dashboard belum tampil. Ini biasanya karena browser sedang login ke beberapa akun Google sekaligus.</p>
+      <a href="https://script.google.com/macros/s/AKfycbw_uiEBV9zCZoHXoPVmEnF5LlrdzAuB4cC4brbDANMiqghAKbyh7gNyI4xEat20C-XcUw/exec" target="_blank" rel="noopener">Buka Dashboard Langsung</a>
+      <p>Kalau masih gagal, coba buka di profil Chrome yang hanya login 1 akun Google.</p>
+    </div>
   </div>
 
-  <iframe 
+  <iframe
     id="dashboardFrame"
-    src="https://script.google.com/macros/s/AKfycbw_uiEBV9zCZoHXoPVmEnF5LlrdzAuB4cC4brbDANMiqghAKbyh7gNyI4xEat20C-XcUw/exec?authuser=0" 
+    src="https://script.google.com/macros/s/AKfycbw_uiEBV9zCZoHXoPVmEnF5LlrdzAuB4cC4brbDANMiqghAKbyh7gNyI4xEat20C-XcUw/exec"
     allow="fullscreen; camera; microphone"
-    onload="document.getElementById('loading').style.opacity = '0'; setTimeout(function(){ document.getElementById('loading').style.display = 'none'; }, 500);">
+    title="Dashboard Warga RT 03">
   </iframe>
 
-  <script>
-    setInterval(function() {
-      var iframe = document.getElementById('dashboardFrame');
-      iframe.src = iframe.src;
-    }, 30 * 60 * 1000);
+  <a id="openDirect" href="https://script.google.com/macros/s/AKfycbw_uiEBV9zCZoHXoPVmEnF5LlrdzAuB4cC4brbDANMiqghAKbyh7gNyI4xEat20C-XcUw/exec" target="_blank" rel="noopener">Buka Langsung &#8599;</a>
 
-    if ('caches' in window) {
-      caches.keys().then(function(names) {
-        for (var i = 0; i < names.length; i++) {
-          caches.delete(names[i]);
-        }
+  <script>
+    (function () {
+      var loaded = false;
+      var loading = document.getElementById('loading');
+      var fallback = document.getElementById('fallback');
+      var iframe = document.getElementById('dashboardFrame');
+
+      iframe.addEventListener('load', function () {
+        loaded = true;
+        loading.style.opacity = '0';
+        setTimeout(function () { loading.style.display = 'none'; }, 500);
       });
-    }
+
+      // Kalau iframe belum berhasil dimuat dalam 15 detik,
+      // tampilkan fallback agar pengguna bisa membuka dashboard langsung.
+      // Tidak ada auto-reload: reload paksa justru memicu ulang masalah login Google.
+      setTimeout(function () {
+        if (!loaded) {
+          fallback.style.display = 'block';
+        }
+      }, 15000);
+    })();
   </script>
 </body>
 </html>
