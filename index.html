@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Warga RT 03 - Grand Indraprasta</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#050914">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RT 03">
   <style>
     body, html {
       margin: 0;
@@ -68,23 +74,6 @@
     #fallback p {
       margin: 8px 0;
     }
-    #openDirect {
-      position: fixed;
-      right: 12px;
-      bottom: 12px;
-      z-index: 10000;
-      padding: 8px 12px;
-      background: rgba(7, 12, 24, 0.85);
-      color: #22d3ee;
-      border: 1px solid rgba(34, 211, 238, 0.4);
-      border-radius: 8px;
-      font-family: sans-serif;
-      font-size: 12px;
-      text-decoration: none;
-    }
-    #openDirect:hover {
-      background: rgba(34, 211, 238, 0.15);
-    }
   </style>
 </head>
 <body>
@@ -92,9 +81,7 @@
     <div class="spinner"></div>
     <div>Memuat Dashboard...</div>
     <div id="fallback">
-      <p>Dashboard belum tampil. Ini biasanya karena browser sedang login ke beberapa akun Google sekaligus.</p>
-      <a href="https://script.google.com/macros/s/AKfycbw_uiEBV9zCZoHXoPVmEnF5LlrdzAuB4cC4brbDANMiqghAKbyh7gNyI4xEat20C-XcUw/exec" target="_blank" rel="noopener">Buka Dashboard Langsung</a>
-      <p>Kalau masih gagal, coba buka di profil Chrome yang hanya login 1 akun Google.</p>
+      <p>Dashboard belum tampil. Periksa koneksi internet Anda, lalu muat ulang halaman ini.</p>
     </div>
   </div>
 
@@ -105,9 +92,12 @@
     title="Dashboard Warga RT 03">
   </iframe>
 
-  <a id="openDirect" href="https://script.google.com/macros/s/AKfycbw_uiEBV9zCZoHXoPVmEnF5LlrdzAuB4cC4brbDANMiqghAKbyh7gNyI4xEat20C-XcUw/exec" target="_blank" rel="noopener">Buka Langsung &#8599;</a>
 
   <script>
+    // Daftarkan service worker supaya situs bisa dipasang sebagai aplikasi (PWA).
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    }
     (function () {
       var loaded = false;
       var loading = document.getElementById('loading');
